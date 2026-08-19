@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
+import { KeyRound, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { PortalMenu } from "@/client/components/PortalMenu";
+import { CardShell } from "@/client/features/dashboard/cardParts";
 import { CopyButton } from "@/client/features/ai-mcp/SetupControls";
 import { getStandardErrorMessage } from "@/client/lib/error-messages";
 import { captureClientEvent } from "@/client/lib/posthog";
@@ -84,28 +85,10 @@ export function ApiKeySettings() {
   };
 
   return (
-    <section className="space-y-3">
-      <h2 className="text-sm font-medium text-base-content/50">API keys</h2>
-      <div className="flex items-start justify-between gap-6">
-        <div>
-          <p className="text-sm">
-            Authenticate MCP clients when OAuth doesn't work
-          </p>
-          <p className="mt-1 text-sm text-base-content/60">
-            Use this for remote agents like Hermes where the normal login flow
-            doesn't work.
-          </p>
-          <p className="mt-1 text-sm">
-            <a
-              className="link link-primary"
-              href="https://openseo.so/docs/mcp"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Setup guide
-            </a>
-          </p>
-        </div>
+    <CardShell
+      title="API keys"
+      icon={KeyRound}
+      action={
         <button
           type="button"
           className="btn btn-primary btn-sm"
@@ -113,12 +96,34 @@ export function ApiKeySettings() {
         >
           Create API key
         </button>
+      }
+    >
+      <div>
+        <p className="text-sm">
+          Authenticate MCP clients when OAuth doesn't work
+        </p>
+        <p className="mt-1 text-sm text-base-content/60">
+          Use this for remote agents like Hermes where the normal login flow
+          doesn't work.
+        </p>
+        <p className="mt-1 text-sm">
+          <a
+            className="link link-primary"
+            href="https://openseo.so/docs/mcp"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Setup guide
+          </a>
+        </p>
       </div>
 
       {apiKeysQuery.isError ? (
-        <p className="text-sm text-error">We couldn't load your API keys.</p>
+        <p className="mt-4 text-sm text-error">
+          We couldn't load your API keys.
+        </p>
       ) : apiKeys.length > 0 ? (
-        <div className="overflow-x-auto rounded-lg border border-base-300">
+        <div className="mt-4 overflow-x-auto rounded-lg border border-base-300">
           <table className="table table-sm">
             <thead>
               <tr>
@@ -265,6 +270,6 @@ export function ApiKeySettings() {
           )}
         </div>
       ) : null}
-    </section>
+    </CardShell>
   );
 }

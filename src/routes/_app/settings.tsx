@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Monitor, Moon, Sun } from "lucide-react";
+import { BarChart3, Info, Monitor, Moon, Palette, Sun } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ApiKeySettings } from "@/client/features/settings/ApiKeySettings";
+import { CardShell } from "@/client/features/dashboard/cardParts";
 import { type ThemePreference, useThemePreference } from "@/client/lib/theme";
 import { authClient, useSession } from "@/lib/auth-client";
 import { isHostedClientAuthMode } from "@/lib/auth-mode";
@@ -50,13 +51,10 @@ function SettingsPage() {
 
   return (
     <div className="h-full overflow-auto bg-base-100 px-4 py-8 pb-24 md:px-6 md:py-12 md:pb-8">
-      <div className="mx-auto max-w-3xl space-y-10">
+      <div className="mx-auto max-w-3xl space-y-5">
         <h1 className="text-2xl font-bold tracking-tight">Settings</h1>
 
-        <section className="space-y-3">
-          <h2 className="text-sm font-medium text-base-content/50">
-            Appearance
-          </h2>
+        <CardShell title="Appearance" icon={Palette}>
           <div className="flex items-center justify-between gap-6">
             <span className="text-sm">Theme</span>
             <div
@@ -88,19 +86,16 @@ function SettingsPage() {
               })}
             </div>
           </div>
-        </section>
+        </CardShell>
 
         {isHosted ? (
           <>
             <ApiKeySettings />
 
-            <section className="space-y-3">
-              <h2 className="text-sm font-medium text-base-content/50">
-                Analytics
-              </h2>
+            <CardShell title="Analytics" icon={BarChart3}>
               <div className="flex items-start justify-between gap-6">
                 <div>
-                  <p className="text-sm">Help improve OpenSEO</p>
+                  <p className="text-sm">Help improve Tourinza SEO</p>
                   <p className="mt-1 text-sm text-base-content/60">
                     Share analytics and usage data.
                   </p>
@@ -116,18 +111,17 @@ function SettingsPage() {
                   aria-label="Enable product analytics"
                 />
               </div>
-            </section>
+            </CardShell>
           </>
         ) : (
-          <section className="space-y-3">
-            <h2 className="text-sm font-medium text-base-content/50">About</h2>
+          <CardShell title="About" icon={Info}>
             <div className="flex items-center justify-between gap-6">
               <span className="text-sm">Version</span>
               <span className="font-mono text-sm text-base-content/60">
                 v{version}
               </span>
             </div>
-          </section>
+          </CardShell>
         )}
       </div>
     </div>
