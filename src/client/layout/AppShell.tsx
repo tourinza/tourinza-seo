@@ -68,6 +68,11 @@ export function AuthenticatedAppLayout({
   const seoApiKeyStatusError =
     shouldCheckSeoApiKeyStatus && seoApiKeyStatusQuery.isError;
 
+  // Once the user dismisses the setup modal, don't re-interrupt them with it
+  // on every subsequent page nav for the rest of the session — the persistent
+  // banner (shouldShowSeoApiWarning) already keeps the reminder visible.
+  const dismissedThisSessionRef = React.useRef(false);
+
   React.useEffect(() => {
     if (!shouldCheckSeoApiKeyStatus) {
       setShowMissingSeoApiKeyModal(false);
@@ -80,7 +85,9 @@ export function AuthenticatedAppLayout({
     }
 
     if (!seoApiKeyStatusQuery.isSuccess) return;
-    setShowMissingSeoApiKeyModal(!seoApiKeyStatusQuery.data.configured);
+    setShowMissingSeoApiKeyModal(
+      !seoApiKeyStatusQuery.data.configured && !dismissedThisSessionRef.current,
+    );
   }, [
     location.pathname,
     seoApiKeyStatusQuery.data,
@@ -97,6 +104,11 @@ export function AuthenticatedAppLayout({
     isSeoApiKeyConfigured === false &&
     !shouldShowMissingSeoApiKeyModal;
 
+  const dismissMissingSeoApiKeyModal = () => {
+    dismissedThisSessionRef.current = true;
+    setShowMissingSeoApiKeyModal(false);
+  };
+
   React.useEffect(() => {
     if (!shouldShowMissingSeoApiKeyModal) return;
 
@@ -104,7 +116,7 @@ export function AuthenticatedAppLayout({
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setShowMissingSeoApiKeyModal(false);
+        dismissMissingSeoApiKeyModal();
       }
     };
 
@@ -151,7 +163,7 @@ export function AuthenticatedAppLayout({
       <MissingSeoSetupModal
         ref={setupModalRef}
         isOpen={shouldShowMissingSeoApiKeyModal}
-        onClose={() => setShowMissingSeoApiKeyModal(false)}
+        onClose={dismissMissingSeoApiKeyModal}
       />
 
       <GscReEngagementModal
