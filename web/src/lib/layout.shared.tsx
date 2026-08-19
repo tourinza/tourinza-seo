@@ -32,7 +32,7 @@ export function baseOptions(): BaseLayoutProps {
       },
       {
         text: "GitHub",
-        url: "https://github.com/tourinza/Tourinza-Duty-Assignment-",
+        url: "https://github.com/tourinza/tourinza-seo",
         external: true,
       },
     ],

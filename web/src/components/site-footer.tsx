@@ -63,7 +63,7 @@ export function SiteFooter({ className }: { className?: string }) {
             <Link to="/roadmap">Roadmap</Link>
             <Link to="/pricing">Pricing</Link>
             <a
-              href="https://github.com/tourinza/Tourinza-Duty-Assignment-"
+              href="https://github.com/tourinza/tourinza-seo"
               target="_blank"
               rel="noopener noreferrer"
             >

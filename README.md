@@ -13,6 +13,8 @@ Rather than a monthly SaaS subscription, you bring your own
 [DataForSEO](https://dataforseo.com/) API key and pay only for the data you
 actually pull.
 
+Repo: [github.com/tourinza/tourinza-seo](https://github.com/tourinza/tourinza-seo)
+
 ## Main SEO Workflows
 
 - Keyword research
