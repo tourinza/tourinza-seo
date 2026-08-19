@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Menu } from "lucide-react";
+import { Menu, TrendingUp } from "lucide-react";
 import {
   MissingSeoSetupModal,
   MobileSidebarDrawer,
@@ -180,7 +180,13 @@ function MobileTopBar({
       >
         <Menu className="h-5 w-5" />
       </button>
-      <Link to="/" className="ml-1 font-semibold text-base-content">
+      <Link
+        to="/"
+        className="ml-1 flex items-center gap-2 font-semibold text-base-content"
+      >
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-content">
+          <TrendingUp className="size-3.5" />
+        </span>
         Tourinza SEO
       </Link>
     </div>

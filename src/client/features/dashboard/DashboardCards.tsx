@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Check } from "lucide-react";
+import { Check, Link2, Search, ShieldCheck } from "lucide-react";
 import { SearchConsoleConnectionCard } from "@/client/features/gsc/SearchConsoleConnectionCard";
 import { AUDIT_ISSUE_TYPES } from "@/shared/audit-issues";
 
@@ -61,6 +61,7 @@ export function GscCard({
   return (
     <CardShell
       title="Search performance"
+      icon={Search}
       stamp="Google Search Console · last 28 days"
       action={
         <Link
@@ -124,7 +125,7 @@ export function AuditHealthCard({
 }) {
   if (!audit) {
     return (
-      <CardShell title="Site audit">
+      <CardShell title="Site audit" icon={ShieldCheck}>
         <EmptyCardBody
           message="Crawl your site for broken links, missing tags and indexability problems."
           cta={
@@ -144,6 +145,7 @@ export function AuditHealthCard({
   return (
     <CardShell
       title="Site audit"
+      icon={ShieldCheck}
       stamp={`Site audit · ${
         audit.status === "completed"
           ? `crawled ${audit.pagesCrawled} pages · ${formatDay(audit.startedAt)}`
@@ -215,7 +217,11 @@ export function BacklinkPulseCard({
 }) {
   if (!backlinks && refreshing) {
     return (
-      <CardShell title="Backlink pulse" stamp="Taking your first snapshot…">
+      <CardShell
+        title="Backlink pulse"
+        icon={Link2}
+        stamp="Taking your first snapshot…"
+      >
         <div className="grid grid-cols-2 gap-3" aria-busy>
           {Array.from({ length: 4 }, (_, i) => (
             <div key={i} className="skeleton h-20" />
@@ -227,7 +233,7 @@ export function BacklinkPulseCard({
 
   if (!backlinks) {
     return (
-      <CardShell title="Backlink pulse">
+      <CardShell title="Backlink pulse" icon={Link2}>
         <p className="text-sm text-base-content/60">
           We&rsquo;ll snapshot who links to your domain — nothing to set up.
         </p>
@@ -238,6 +244,7 @@ export function BacklinkPulseCard({
   return (
     <CardShell
       title="Backlink pulse"
+      icon={Link2}
       stamp={`Backlinks · snapshot ${formatDay(backlinks.capturedAt)}${
         refreshing ? " · refreshing…" : ""
       }`}

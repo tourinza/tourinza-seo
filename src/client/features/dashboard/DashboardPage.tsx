@@ -2,7 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ChevronLeft, ChevronRight, Check } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  Globe,
+  Bot,
+  Search,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { captureClientEvent } from "@/client/lib/posthog";
 import { Ga4ConnectCard } from "@/client/features/dashboard/Ga4ConnectCard";
 import {
@@ -32,27 +41,31 @@ import type { DashboardHeroStep } from "@/types/schemas/dashboard";
 
 const HERO_COPY: Record<
   DashboardHeroStep,
-  { title: string; body: string; cta: string }
+  { title: string; body: string; cta: string; icon: LucideIcon }
 > = {
   domain: {
     title: "What site are you working on?",
     body: "Set your project's domain and every card on this page starts working for it — backlinks and audits.",
     cta: "Save",
+    icon: Globe,
   },
   mcp: {
     title: "Connect your AI agent",
-    body: "OpenSEO is built to be used from agents like Claude. Connect once, then ask it to use OpenSEO to help build your SEO strategy.",
+    body: "Tourinza SEO is built to be used from agents like Claude. Connect once, then ask it to use Tourinza SEO to help build your SEO strategy.",
     cta: "Show me how",
+    icon: Bot,
   },
   gsc: {
     title: "Connect Search Console",
     body: "Your real queries and clicks, straight from Google.",
     cta: "Connect",
+    icon: Search,
   },
   competitor: {
     title: "Size up a competitor",
     body: "Paste a competitor's domain to see what they rank for and who links to them.",
     cta: "Open domain lookup",
+    icon: Users,
   },
 };
 
@@ -139,46 +152,69 @@ function OnboardingChecklist({
     }
   };
 
+  const Icon = copy.icon;
+
   return (
     <div className="rounded-xl border border-primary/25 bg-primary/5 shadow-sm">
       <div className="flex items-center justify-between gap-4 px-5 pt-4">
         <p className="text-xs font-medium uppercase tracking-wide text-primary">
           Onboarding checklist
         </p>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            className={`btn btn-ghost btn-xs btn-square ${
-              index === 0 ? "invisible" : ""
-            }`}
-            aria-label="Previous step"
-            disabled={index === 0}
-            onClick={() => page(-1)}
-          >
-            <ChevronLeft className="size-4" />
-          </button>
-          <span className="text-xs tabular-nums text-base-content/60">
-            {index + 1} / {STEP_ORDER.length}
-          </span>
-          <button
-            type="button"
-            className={`btn btn-ghost btn-xs btn-square ${
-              index === STEP_ORDER.length - 1 ? "invisible" : ""
-            }`}
-            aria-label="Next step"
-            disabled={index === STEP_ORDER.length - 1}
-            onClick={() => page(1)}
-          >
-            <ChevronRight className="size-4" />
-          </button>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5" aria-hidden>
+            {STEP_ORDER.map((stepId, i) => (
+              <span
+                key={stepId}
+                className={`size-1.5 rounded-full transition-colors ${
+                  isStepDone(activation, stepId)
+                    ? "bg-primary"
+                    : i === index
+                      ? "bg-primary/60"
+                      : "bg-primary/20"
+                }`}
+              />
+            ))}
+          </div>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              className={`btn btn-ghost btn-xs btn-square ${
+                index === 0 ? "invisible" : ""
+              }`}
+              aria-label="Previous step"
+              disabled={index === 0}
+              onClick={() => page(-1)}
+            >
+              <ChevronLeft className="size-4" />
+            </button>
+            <span className="text-xs tabular-nums text-base-content/60">
+              {index + 1} / {STEP_ORDER.length}
+            </span>
+            <button
+              type="button"
+              className={`btn btn-ghost btn-xs btn-square ${
+                index === STEP_ORDER.length - 1 ? "invisible" : ""
+              }`}
+              aria-label="Next step"
+              disabled={index === STEP_ORDER.length - 1}
+              onClick={() => page(1)}
+            >
+              <ChevronRight className="size-4" />
+            </button>
+          </div>
         </div>
       </div>
       <div className="flex flex-row flex-wrap items-center justify-between gap-4 p-5 pt-2">
-        <div className="min-w-0">
-          <h2 className="text-lg font-semibold">{copy.title}</h2>
-          <p className="mt-1 max-w-xl text-sm text-base-content/70">
-            {copy.body}
-          </p>
+        <div className="flex min-w-0 items-start gap-3">
+          <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <Icon className="size-4" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-lg font-semibold">{copy.title}</h2>
+            <p className="mt-1 max-w-xl text-sm text-base-content/70">
+              {copy.body}
+            </p>
+          </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-3">
           {done ? (
@@ -307,7 +343,14 @@ export function DashboardPage({ projectId }: { projectId: string }) {
   return (
     <div className="px-4 py-4 pb-24 md:px-6 md:py-6 md:pb-8">
       <div className="mx-auto flex max-w-5xl flex-col gap-5">
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
+        <div>
+          <h1 className="text-2xl font-semibold">Dashboard</h1>
+          <p className="mt-0.5 text-sm text-base-content/60">
+            {activation.domain
+              ? `An overview of ${activation.domain}.`
+              : "An overview of your SEO — set a domain below to get started."}
+          </p>
+        </div>
 
         <WorkspaceMergeBanner />
 

@@ -1,15 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Bot } from "lucide-react";
 import { CopyButton } from "@/client/features/ai-mcp/SetupControls";
 import { captureClientEvent } from "@/client/lib/posthog";
+import { CardShell } from "@/client/features/dashboard/cardParts";
 import type { DashboardActivation } from "@/server/features/dashboard/services/DashboardService";
 import { dismissDashboardMcpCard } from "@/serverFunctions/dashboard";
 
 function firstPrompts(domain: string | null): string[] {
   const site = domain ?? "my site";
   return [
-    `Review ${site}. Ideas for what keywords we could target? Use OpenSEO`,
-    "Research my competitors top pages and keywords and tell me what's working. Use OpenSEO",
+    `Review ${site}. Ideas for what keywords we could target? Use Tourinza SEO`,
+    "Research my competitors top pages and keywords and tell me what's working. Use Tourinza SEO",
   ];
 }
 
@@ -41,11 +43,10 @@ export function McpConnectCard({
   const connected = activation.mcp.authorizedAt !== null;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm">
-      <div className="flex items-center justify-between gap-4 px-5 py-4">
-        <h2 className="text-base font-semibold leading-tight">
-          Connect your AI agent
-        </h2>
+    <CardShell
+      title="Connect your AI agent"
+      icon={Bot}
+      action={
         <div className="flex items-center gap-2">
           {connected ? (
             <span className="badge badge-success badge-outline badge-sm">
@@ -64,8 +65,9 @@ export function McpConnectCard({
             I already connected
           </button>
         </div>
-      </div>
-      <div className="space-y-3 border-t border-base-300 p-5">
+      }
+    >
+      <div className="space-y-3">
         {connected ? (
           <>
             <p className="text-sm text-base-content/70">
@@ -93,15 +95,15 @@ export function McpConnectCard({
             </ul>
             <p className="text-xs text-base-content/50">
               Waiting for your first call — this card disappears once your agent
-              talks to OpenSEO.
+              talks to Tourinza SEO.
             </p>
           </>
         ) : (
           <>
             <div className="space-y-2 text-sm text-base-content/70">
               <p>
-                Tourinza SEO is designed to give your AI agent the data it needs to
-                build a great SEO strategy and help you execute it.
+                Tourinza SEO is designed to give your AI agent the data it
+                needs to build a great SEO strategy and help you execute it.
               </p>
               <p>
                 This way you aren&rsquo;t limited on &ldquo;AI credits&rdquo;.
@@ -121,6 +123,6 @@ export function McpConnectCard({
           </>
         )}
       </div>
-    </div>
+    </CardShell>
   );
 }

@@ -4,19 +4,28 @@
 // design system.
 export function CardShell({
   title,
+  icon: Icon,
   stamp,
   action,
   children,
 }: {
   title: string;
+  icon?: React.ComponentType<{ className?: string }>;
   stamp?: string;
   action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm transition-shadow hover:shadow-md">
       <div className="flex items-center justify-between gap-4 px-5 py-4">
-        <h2 className="text-base font-semibold leading-tight">{title}</h2>
+        <h2 className="flex items-center gap-2 text-base font-semibold leading-tight">
+          {Icon ? (
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Icon className="size-4" />
+            </span>
+          ) : null}
+          {title}
+        </h2>
         {action}
       </div>
       <div className="border-t border-base-300 p-5">

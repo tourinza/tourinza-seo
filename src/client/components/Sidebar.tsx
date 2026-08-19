@@ -8,6 +8,7 @@ import {
   LogOut,
   MessageCircle,
   Settings,
+  TrendingUp,
   User,
   X,
 } from "lucide-react";
@@ -124,8 +125,11 @@ export function Sidebar({ projectId, onNavigate, onClose }: SidebarProps) {
         <Link
           to="/"
           onClick={onNavigate}
-          className="text-base font-semibold text-base-content"
+          className="flex items-center gap-2 text-base font-semibold text-base-content"
         >
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-primary-content">
+            <TrendingUp className="size-3.5" />
+          </span>
           Tourinza SEO
         </Link>
         {onClose ? (
