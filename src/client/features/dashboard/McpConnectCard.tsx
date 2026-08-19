@@ -100,7 +100,7 @@ export function McpConnectCard({
           <>
             <div className="space-y-2 text-sm text-base-content/70">
               <p>
-                OpenSEO is designed to give your AI agent the data it needs to
+                Tourinza SEO is designed to give your AI agent the data it needs to
                 build a great SEO strategy and help you execute it.
               </p>
               <p>
